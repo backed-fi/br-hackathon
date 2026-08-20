@@ -1,11 +1,11 @@
-version: '3.8'
 services:
   db:
     image: postgres:14.1-alpine
     restart: unless-stopped
     environment:
-      - POSTGRES_USER=postgres
-      - POSTGRES_PASSWORD=postgres
+      - POSTGRES_USER=${DATABASE_USER:-postgres}
+      # SECURITY FIX: Enforce DATABASE_PASSWORD at container startup to prevent fallback to insecure or default credentials.
+      - POSTGRES_PASSWORD=${DATABASE_PASSWORD:?DATABASE_PASSWORD must be set}
     ports:
       - '5433:5432'
     networks:
